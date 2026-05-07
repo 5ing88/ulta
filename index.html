@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selamat Ulang Tahun! 🎂</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #fff5f0 0%, #fdf0ff 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .page {
+      display: none;
+      min-height: 100vh;
+      width: 100%;
+      max-width: 600px;
+      padding: 2rem 1.25rem;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .page.active { display: flex; }
+
+    /* PAGE 1 */
+    .gift-emoji {
+      font-size: 90px;
+      margin-bottom: 1.5rem;
+      display: block;
+      animation: float 3s ease-in-out infinite;
+      line-height: 1;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0px); }
+      50%      { transform: translateY(-12px); }
+    }
+    .question-text {
+      font-size: 22px; font-weight: 700;
+      color: #1a1a1a; text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .sub-text {
+      font-size: 15px; color: #888;
+      text-align: center; margin-bottom: 2.5rem;
+      line-height: 1.6;
+    }
+    .btn-group {
+      display: flex; gap: 14px;
+      align-items: center; flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn-yes {
+      background: #D85A30; color: #fff;
+      border: none; border-radius: 14px;
+      font-weight: 700; cursor: pointer;
+      transition: all 0.35s cubic-bezier(.34,1.56,.64,1);
+      font-size: 16px; padding: 13px 34px;
+      box-shadow: 0 6px 20px rgba(216,90,48,0.35);
+      white-space: nowrap;
+    }
+    .btn-yes:hover { background: #b84a22; }
+    .btn-no {
+      background: #fff; color: #888;
+      border: 1.5px solid #e0e0e0; border-radius: 14px;
+      font-weight: 600; cursor: pointer;
+      transition: all 0.35s cubic-bezier(.34,1.56,.64,1);
+      font-size: 16px; padding: 13px 30px;
+      white-space: nowrap;
+    }
+    .btn-no:hover { background: #f9f9f9; }
+
+    /* PAGE 2 */
+    .music-card {
+      background: #fff; border: 1.5px solid #f5ddd4;
+      border-radius: 24px; padding: 2.5rem 2rem;
+      display: flex; flex-direction: column;
+      align-items: center; gap: 1.4rem;
+      width: 100%; max-width: 360px;
+      box-shadow: 0 10px 40px rgba(216,90,48,0.12);
+    }
+    .vinyl {
+      width: 120px; height: 120px; border-radius: 50%;
+      background: conic-gradient(#111 0deg, #333 60deg, #111 120deg, #444 180deg, #111 240deg, #333 300deg, #111 360deg);
+      border: 10px solid #3a3a3a;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .vinyl-dot {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #D85A30; position: absolute; z-index: 2;
+    }
+    .vinyl.spinning { animation: spin 2s linear infinite; }
+    @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+    .song-title { font-size: 16px; font-weight: 700; color: #1a1a1a; text-align: center; margin-bottom: 4px; }
+    .song-sub   { font-size: 13px; color: #aaa; text-align: center; }
+
+    .btn-play-big {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: #D85A30; border: none;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: #fff; font-size: 26px;
+      box-shadow: 0 6px 24px rgba(216,90,48,0.4);
+      transition: transform 0.15s, background 0.15s;
+      line-height: 1;
+    }
+    .btn-play-big:hover   { background: #b84a22; transform: scale(1.07); }
+    .btn-play-big:disabled{ opacity: 0.5; cursor: default; transform: none; }
+    .play-hint { font-size: 13px; color: #aaa; text-align: center; }
+
+    /* PAGE 3 */
+    .page3-inner {
+      width: 100%; max-width: 580px;
+      display: flex; flex-direction: column;
+      gap: 1.5rem; padding: 1.5rem 0 4rem;
+    }
+
+    .music-bar {
+      background: #fff; border: 1.5px solid #f5ddd4;
+      border-radius: 16px; padding: 0.9rem 1.1rem;
+      display: flex; align-items: center; gap: 12px;
+      position: sticky; top: 12px; z-index: 100;
+      box-shadow: 0 4px 20px rgba(216,90,48,0.12);
+    }
+    .mini-vinyl {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: conic-gradient(#111 0deg, #333 60deg, #111 120deg, #444 180deg, #111 240deg, #333 300deg, #111 360deg);
+      border: 5px solid #3a3a3a;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; position: relative;
+    }
+    .mini-vinyl-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: #D85A30;
+    }
+    .mini-vinyl.spinning { animation: spin 2s linear infinite; }
+
+    .music-bar-info { flex: 1; min-width: 0; }
+    .mb-title {
+      font-size: 13px; font-weight: 700; color: #1a1a1a;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      margin-bottom: 2px;
+    }
+    .mb-sub { font-size: 11px; color: #bbb; margin-bottom: 5px; }
+    .progress-bar-wrap {
+      width: 100%; height: 4px;
+      background: #f5ddd4; border-radius: 99px; overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%; width: 0%;
+      background: #D85A30; border-radius: 99px;
+      transition: width 0.1s linear;
+    }
+    .btn-play-mini {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: #D85A30; border: none;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: #fff; font-size: 17px;
+      flex-shrink: 0; line-height: 1;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .btn-play-mini:hover { background: #b84a22; transform: scale(1.07); }
+
+    .wish-header {
+      text-align: center; font-size: 28px; font-weight: 800;
+      color: #1a1a1a; line-height: 1.4;
+    }
+    .wish-header .hl { color: #D85A30; }
+
+    .balloon-row {
+      display: flex; justify-content: center;
+      gap: 1.5rem; flex-wrap: wrap; padding: 0.25rem 0;
+    }
+    .balloon-item {
+      display: flex; flex-direction: column;
+      align-items: center; font-size: 12px;
+      color: #999; gap: 5px;
+    }
+    .b-emoji { font-size: 36px; line-height: 1; display: block; }
+
+    .wish-card {
+      background: #fff; border: 1.5px solid #f5ddd4;
+      border-radius: 18px; padding: 1.4rem 1.6rem;
+      box-shadow: 0 2px 14px rgba(216,90,48,0.07);
+    }
+    .wish-card p { font-size: 15px; color: #333; line-height: 1.85; }
+    .wish-card p + p { margin-top: 0.8rem; }
+
+    .divider { display: flex; align-items: center; gap: 14px; }
+    .divider::before,.divider::after {
+      content: ''; flex: 1; height: 1.5px;
+      background: #f5ddd4; border-radius: 2px;
+    }
+    .d-emoji { font-size: 22px; line-height: 1; }
+
+    .signature {
+      text-align: center; font-size: 14px; color: #bbb;
+      border-top: 1.5px solid #f5ddd4; padding-top: 1.25rem;
+      font-style: italic; line-height: 1.7;
+    }
+
+    #confetti-canvas {
+      position: fixed; top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none; z-index: 999;
+    }
+
+    @media (max-width: 480px) {
+      .wish-header { font-size: 22px; }
+      .wish-card p  { font-size: 14px; }
+      .music-card   { padding: 2rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <span class="gift-emoji">🎁</span>
+  <p class="question-text">Ada sesuatu spesial untukmu 🎂</p>
+  <p class="sub-text">Ada kejutan yang sudah disiapkan khusus.<br>Apakah kamu mau melihatnya?</p>
+  <div class="btn-group" id="btnGroup">
+    <button class="btn-yes" id="btnYes" onclick="clickYes()">🎉 Ya, mau!</button>
+    <button class="btn-no"  id="btnNo"  onclick="clickNo()">Tidak</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <div class="music-card">
+    <div class="vinyl" id="vinyl2">
+      <div class="vinyl-dot"></div>
+    </div>
+    <div>
+      <p class="song-title">🎵 Happy Birthday To You</p>
+      <p class="song-sub">Lagu spesial untukmu</p>
+    </div>
+    <button class="btn-play-big" id="btnPlay2" onclick="startAndGo()">▶</button>
+    <p class="play-hint">Tekan play untuk melihat kejutan ✨</p>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <div class="page3-inner">
+
+    <div class="music-bar">
+      <div class="mini-vinyl" id="miniVinyl">
+        <div class="mini-vinyl-dot"></div>
+      </div>
+      <div class="music-bar-info">
+        <div class="mb-title">🎵 Happy Birthday To You</div>
+        <div class="mb-sub">Lagu spesial untukmu</div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+      </div>
+      <button class="btn-play-mini" id="btnMini" onclick="toggleMini()">
+        <span id="miniIcon">⏸</span>
+      </button>
+    </div>
+
+    <div class="wish-header">
+      Selamat Ulang Tahun,<br>
+      <span class="hl">宝贝!</span> 🎉
+    </div>
+
+    <div class="balloon-row">
+      <div class="balloon-item"><span class="b-emoji">🎈</span><span>Semangat</span></div>
+      <div class="balloon-item"><span class="b-emoji">🌿</span><span>Sehat</span></div>
+      <div class="balloon-item"><span class="b-emoji">😊</span><span>Bahagia</span></div>
+      <div class="balloon-item"><span class="b-emoji">⭐</span><span>Sukses</span></div>
+    </div>
+
+    <div class="wish-card">
+      <p>Di hari yang istimewa ini, semoga semua doa dan harapanmu terkabul. Setiap langkah yang kamu ambil selalu diiringi keberuntungan, dan setiap rintangan yang datang justru membuatmu semakin kuat. 🌟</p>
+    </div>
+
+    <div class="divider"><span class="d-emoji">🎂</span></div>
+
+    <div class="wish-card">
+      <p>Semoga di usiamu yang baru ini, kamu diberi kesehatan yang berlimpah, kebahagiaan yang tak pernah habis, dan dikelilingi oleh orang-orang yang menyayangimu dengan tulus.</p>
+      <p>Teruslah bermimpi besar dan jangan pernah berhenti berjuang — karena kamu layak mendapatkan semua yang terbaik! 💫</p>
+    </div>
+
+    <div class="divider"><span class="d-emoji">🌸</span></div>
+
+    <div class="wish-card">
+      <p>Terima kasih sudah hadir dalam kehidupan ini dan membawa warna yang indah. Kamu adalah salah satu alasan kenapa dunia ini menjadi tempat yang lebih menyenangkan. Semoga tahun ini menjadi tahun terbaikmu! 🎊</p>
+    </div>
+
+    <div class="divider"><span class="d-emoji">🎁</span></div>
+
+    <div class="wish-card">
+      <p>Nikmati setiap momen hari ini — tawa, pelukan, dan kebersamaan bersama orang-orang tercinta. Karena hari ulang tahunmu adalah bukti betapa berharganya kehadiranmu di dunia ini. Selamat merayakan! 🥳</p>
+    </div>
+
+    <p class="signature">Dengan penuh kasih sayang &amp; doa yang tulus 🤍</p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/tone@14.7.77/build/Tone.js"></script>
+<script>
+let noCount = 0;
+
+function clickNo() {
+  noCount++;
+  const y = document.getElementById('btnYes');
+  const n = document.getElementById('btnNo');
+  y.style.fontSize = Math.min(16 + noCount * 2.2, 34) + 'px';
+  y.style.padding  = Math.min(13 + noCount * 1.5, 26) + 'px ' + Math.min(34 + noCount * 3, 70) + 'px';
+  n.style.fontSize = Math.max(16 - noCount * 1.6, 8) + 'px';
+  n.style.padding  = Math.max(13 - noCount * 1.2, 2) + 'px ' + Math.max(30 - noCount * 2, 4) + 'px';
+  n.style.opacity  = Math.max(1 - noCount * 0.1, 0.12);
+  if (noCount >= 10) n.style.display = 'none';
+}
+
+function clickYes() {
+  document.getElementById('page1').classList.remove('active');
+  document.getElementById('page2').classList.add('active');
+}
+
+let synth = null, playing = false, rafId = null, startTime = null;
+const SONG_DUR = 14;
+const NOTES = [
+  [0,'C4',.5],[.5,'C4',.5],[1,'D4',1],[2,'C4',1],[3,'F4',1],[4,'E4',2],
+  [6,'C4',.5],[6.5,'C4',.5],[7,'D4',1],[8,'C4',1],[9,'G4',1],[10,'F4',2],
+  [12,'C4',.5],[12.5,'C4',.5],[13,'C5',1],[14,'A4',1],[15,'F4',1],[16,'E4',1],[17,'D4',2],
+  [19,'Bb4',.5],[19.5,'Bb4',.5],[20,'A4',1],[21,'F4',1],[22,'G4',1],[23,'F4',2]
+];
+
+function buildSynth() {
+  if (!synth) synth = new Tone.Synth({
+    oscillator: { type: 'triangle' },
+    envelope: { attack: 0.02, decay: 0.1, sustain: 0.5, release: 0.8 }
+  }).toDestination();
+}
+
+function playSong() {
+  buildSynth();
+  const now = Tone.now(), speed = 0.55;
+  NOTES.forEach(([t, n, dur]) => synth.triggerAttackRelease(n, dur * speed, now + t * speed));
+  startTime = performance.now();
+  playing = true;
+  document.getElementById('miniVinyl').classList.add('spinning');
+  document.getElementById('miniIcon').textContent = '⏸';
+  animateBar();
+}
+
+function animateBar() {
+  if (!playing) return;
+  const pct = Math.min(((performance.now() - startTime) / 1000 / SONG_DUR) * 100, 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  if (pct < 100) {
+    rafId = requestAnimationFrame(animateBar);
+  } else {
+    playing = false;
+    document.getElementById('miniVinyl').classList.remove('spinning');
+    document.getElementById('miniIcon').textContent = '▶';
+    document.getElementById('progressFill').style.width = '0%';
+  }
+}
+
+function startAndGo() {
+  const btn = document.getElementById('btnPlay2');
+  btn.disabled = true; btn.textContent = '⏳';
+  document.getElementById('vinyl2').classList.add('spinning');
+  Tone.start().then(() => {
+    document.getElementById('page2').classList.remove('active');
+    document.getElementById('page3').classList.add('active');
+    launchConfetti();
+    playSong();
+  });
+}
+
+function toggleMini() {
+  if (playing) {
+    cancelAnimationFrame(rafId);
+    playing = false;
+    try { synth.triggerRelease(); } catch(e) {}
+    document.getElementById('miniVinyl').classList.remove('spinning');
+    document.getElementById('miniIcon').textContent = '▶';
+  } else {
+    Tone.start().then(() => playSong());
+  }
+}
+
+function launchConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const colors = ['#D85A30','#1D9E75','#378ADD','#7F77DD','#EF9F27','#D4537E'];
+  const pieces = Array.from({length:150}, () => ({
+    x: Math.random()*canvas.width, y: -10 - Math.random()*250,
+    r: 4 + Math.random()*7,
+    color: colors[Math.floor(Math.random()*colors.length)],
+    vx: (Math.random()-.5)*3.5, vy: 2 + Math.random()*4.5,
+    rot: Math.random()*360, vrot: (Math.random()-.5)*10,
+    shape: Math.random()>.5?'rect':'circle'
+  }));
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p => {
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle = p.color;
+      if (p.shape==='rect') ctx.fillRect(-p.r,-p.r/2,p.r*2,p.r);
+      else { ctx.beginPath(); ctx.arc(0,0,p.r,0,2*Math.PI); ctx.fill(); }
+      ctx.restore();
+      p.x+=p.vx; p.y+=p.vy; p.rot+=p.vrot;
+      if (p.y>canvas.height) { p.y=-10; p.x=Math.random()*canvas.width; }
+    });
+    if (++frame < 350) requestAnimationFrame(draw);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  draw();
+}
+</script>
+</body>
+</html>
